@@ -18,7 +18,7 @@ q.paste(logo, ((qw - logo.size[0]) // 2, (qh - logo.size[1]) // 2), logo)
 
 HB = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"; HR = "/System/Library/Fonts/Supplemental/Arial.ttf"
 f = lambda p, s: ImageFont.truetype(p, s)
-cw = qw + 160; top = 330; ch = top + qh + 300
+cw = qw + 160; top = 330; ch = top + qh + 220
 card = Image.new("RGB", (cw, ch), W); d = ImageDraw.Draw(card)
 
 
@@ -37,6 +37,5 @@ y = top + qh + 20
 center("Escanee para descargar el documento", y, f(HB, 28), G_D)
 center(url.replace("https://", ""), y + 48, f(HR, 22), GRAY)
 d.rectangle([0, ch - 16, cw, ch], fill=G_D); d.rectangle([0, ch - 24, cw, ch - 16], fill=GOLD)
-center("Sección de Epidemiología — Departamento de Medicina Preventiva", ch - 80, f(HR, 24), (130, 130, 130))
 card.save(out, dpi=(300, 300))
 print(card.size)
